@@ -10,7 +10,7 @@
 # format : hands-on | mc   ← 공식 페이지에서 한 번 확인 후 확정하세요 (변경 이력 있음)
 # post   : 해당 후기 글의 경로. 비워두면 링크 없이 표시됩니다.
 
-updated: 2026-12-13
+updated: 2026-12-16
 total_required: 16
 
 groups:
@@ -34,8 +34,8 @@ certifications:
     name_ko: "쿠버네티스 및 클라우드 네이티브 어소시에이트"
     group: kubestronaut
     format: mc
-    status: studying
-    date: ""
+    status: passed
+    date: "2026-12-06"
     post: "/posts/golden-kubestronaut/01-kcna"
     note: "입문용. 전체 로드맵의 출발점으로 적합합니다."
 
@@ -54,7 +54,7 @@ certifications:
     name_ko: "쿠버네티스 관리자"
     group: kubestronaut
     format: hands-on
-    status: todo
+    status: studying
     date: ""
     post: ""
     note: "실기. 이후 모든 실기 시험의 기준이 됩니다."
