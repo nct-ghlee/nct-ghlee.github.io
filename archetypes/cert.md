@@ -15,6 +15,7 @@ weight = 0
   exam_version = ""     # 예: Kubernetes v1.34 / 출제범위 2026-09 개정
   exam_format = ""      # hands-on | mc
   prep_weeks = 0        # 실제 준비 기간 (주)
+  prep_hours = 0        # 실제 투입 시간 (주 단위보다 정확해서 함께 적습니다)
   score = ""            # 예: 88% (합격선 66%)
   attempt = 1           # 응시 횟수
 +++

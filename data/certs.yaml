@@ -10,7 +10,7 @@
 # format : hands-on | mc   ← 공식 페이지에서 한 번 확인 후 확정하세요 (변경 이력 있음)
 # post   : 해당 후기 글의 경로. 비워두면 링크 없이 표시됩니다.
 
-updated: 2026-12-16
+updated: 2026-12-17
 total_required: 16
 
 groups:
@@ -35,7 +35,7 @@ certifications:
     group: kubestronaut
     format: mc
     status: passed
-    date: "2026-12-06"
+    date: "2026-12-05"
     post: "/posts/golden-kubestronaut/01-kcna"
     note: "입문용. 전체 로드맵의 출발점으로 적합합니다."
 
