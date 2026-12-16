@@ -1,7 +1,7 @@
 +++
 title = "Golden Kubestronaut 도전기 (1) — KCNA 공부 방법과 후기"
 date = 2026-12-13T17:27:51+09:00
-draft = true
+draft = false
 series = ["Golden Kubestronaut"]
 categories = ["자격증"]
 tags = ["cncf", "kubernetes", "kcna", "golden-kubestronaut"]
