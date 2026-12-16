@@ -1,7 +1,7 @@
 +++
 title = "Golden Kubestronaut 도전기 (0) — 16개 시험 로드맵"
 date = 2026-12-13T16:00:00+09:00
-draft = true
+draft = false
 series = ["Golden Kubestronaut"]
 categories = ["자격증"]
 tags = ["cncf", "kubernetes", "golden-kubestronaut"]
@@ -52,4 +52,4 @@ CNCF 자격증을 전부 모으는 [Golden Kubestronaut](https://www.cncf.io/tra
 
 ## 다음 글
 
-(다음 시험 후기를 쓰면 여기에 링크를 겁니다)
+첫 시험인 KCNA부터 시작했습니다 — [도전기 (1) — KCNA 공부 방법과 후기]({{< relref "/posts/golden-kubestronaut/01-kcna" >}})

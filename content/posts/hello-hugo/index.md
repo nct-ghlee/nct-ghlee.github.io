@@ -1,13 +1,13 @@
 +++
 title = "Hugo로 블로그 시작하기"
 date = 2026-12-13T16:00:00+09:00
-draft = true
+draft = false
 tags = ["hugo", "blog"]
 categories = ["개발"]
 description = "Hugo와 PaperMod 테마로 개인 블로그를 구성한 과정을 정리했습니다."
 +++
 
-첫 글입니다. 이 파일은 글 작성 형식을 보여주기 위한 예시이며, 현재 `draft = true` 상태라 발행되지 않습니다.
+이 블로그는 [Hugo](https://gohugo.io)와 [PaperMod](https://github.com/adityatelange/hugo-PaperMod) 테마로 만들었습니다. 정적 사이트라 서버가 필요 없고, 마크다운으로 쓴 글이 그대로 HTML이 됩니다. 글을 쓰면서 반복해 쓰게 되는 명령을 정리해 둡니다.
 
 <!--more-->
 
