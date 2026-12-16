@@ -1,0 +1,81 @@
+/* Golden Kubestronaut 진행 현황 표
+   PaperMod는 assets/css/extended/ 안의 CSS를 자동으로 마지막에 병합합니다.
+   테마 파일을 건드리지 않고 스타일을 덧붙일 수 있는 공식 확장 지점입니다. */
+
+.cert-progress {
+  margin: 1.5rem 0 2.5rem;
+}
+
+.cert-progress__summary {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.cert-progress__updated {
+  color: var(--secondary);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.cert-progress__bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--tertiary);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.cert-progress__fill {
+  height: 100%;
+  border-radius: 999px;
+  /* Golden Kubestronaut — 골드 그라데이션 */
+  background: linear-gradient(90deg, #b8860b 0%, #ffd700 50%, #f0c420 100%);
+  transition: width 0.4s ease;
+}
+
+.cert-progress__group {
+  margin: 2rem 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.cert-progress__group small {
+  color: var(--secondary);
+  font-weight: 400;
+}
+
+.cert-progress__note {
+  color: var(--secondary);
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+.cert-progress__table {
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+.cert-progress__table th,
+.cert-progress__table td {
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cert-progress__table small {
+  color: var(--secondary);
+}
+
+.cert-progress__table code {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 좁은 화면에서 표가 잘리지 않도록 가로 스크롤 허용 */
+@media (max-width: 680px) {
+  .cert-progress {
+    overflow-x: auto;
+  }
+  .cert-progress__table {
+    min-width: 560px;
+  }
+}

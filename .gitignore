@@ -1,0 +1,18 @@
+# Hugo 빌드 산출물
+public/
+resources/_gen/
+.hugo_build.lock
+
+# Hugo 배포/캐시
+/.hugo/
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# 로컬 환경 변수 (API 키 등 — 절대 커밋하지 않음)
+.env
+.env.local

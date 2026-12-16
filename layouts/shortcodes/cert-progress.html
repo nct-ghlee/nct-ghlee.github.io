@@ -1,0 +1,94 @@
+<!--
+  cert-progress — data/certs.yaml 기반 Golden Kubestronaut 진행 현황.
+
+  사용법 (shortcode 구분자는 중괄호 두 개 + 꺽쇠):
+    cert-progress                      전체 그룹 표시
+    cert-progress group="kubestronaut" 특정 그룹만
+    cert-progress compact="true"       진행률 바만 표시
+-->
+{{- /* Hugo 0.156+ : site.Data 는 제거됨. hugo.Data 를 쓸 것. */ -}}
+{{- $data := hugo.Data.certs -}}
+{{- $all := $data.certifications -}}
+{{- $certs := $all -}}
+{{- with .Get "group" -}}
+  {{- $certs = where $all "group" . -}}
+{{- end -}}
+
+{{- $total := len $all -}}
+{{- $passed := len (where $all "status" "passed") -}}
+{{- $pct := 0 -}}
+{{- if gt $total 0 -}}
+  {{- $pct = math.Round (mul (div (float $passed) $total) 100) -}}
+{{- end -}}
+
+{{- $compact := eq (.Get "compact") "true" -}}
+{{- $groups := $data.groups -}}
+{{- with .Get "group" -}}
+  {{- $groups = where $data.groups "id" . -}}
+{{- end -}}
+
+<div class="cert-progress">
+  <div class="cert-progress__summary">
+    <strong>{{ $passed }} / {{ $total }}</strong> 취득 완료 ({{ $pct }}%)
+    {{- with $data.updated }} <span class="cert-progress__updated">· {{ . }} 기준</span>{{ end -}}
+  </div>
+
+  <div class="cert-progress__bar" role="img"
+       aria-label="진행률 {{ $pct }}퍼센트, {{ $total }}개 중 {{ $passed }}개 취득">
+    <div class="cert-progress__fill" style="width: {{ $pct }}%"></div>
+  </div>
+
+{{- if not $compact -}}
+{{- $label := dict
+      "passed"    "✅ 취득"
+      "studying"  "📖 공부 중"
+      "scheduled" "📅 예약"
+      "failed"    "🔁 재응시"
+      "todo"      "⬜ 예정" -}}
+{{- range $groups -}}
+  {{- $g := . -}}
+  {{- $rows := where $certs "group" $g.id -}}
+  {{- if $rows -}}
+  {{- $gPassed := len (where $rows "status" "passed") }}
+  <h3 class="cert-progress__group">{{ $g.name }} <small>({{ $gPassed }}/{{ len $rows }})</small></h3>
+  {{- with $g.note }}
+  <p class="cert-progress__note">{{ . }}</p>
+  {{- end }}
+
+  <table class="cert-progress__table">
+    <thead>
+      <tr>
+        <th>코드</th>
+        <th>자격증</th>
+        <th>형식</th>
+        <th>상태</th>
+        <th>취득일</th>
+        <th>후기</th>
+      </tr>
+    </thead>
+    <tbody>
+    {{- range $rows }}
+      <tr>
+        <td><code>{{ .code }}</code></td>
+        <td>{{ .name }}{{ with .name_ko }}<br><small>{{ . }}</small>{{ end }}</td>
+        <td>
+          {{- if eq .format "hands-on" }}<span title="실기 시험">실기</span>
+          {{- else if eq .format "mc" }}<span title="객관식 시험">객관식</span>
+          {{- else }}&mdash;{{ end -}}
+        </td>
+        <td>{{ index $label .status | default .status }}</td>
+        <td>{{ with .date }}{{ . }}{{ else }}&mdash;{{ end }}</td>
+        <td>
+          {{- with .post -}}
+            {{- with site.GetPage . }}<a href="{{ .RelPermalink }}">읽기</a>
+            {{- else }}&mdash;{{ end -}}
+          {{- else }}&mdash;{{ end -}}
+        </td>
+      </tr>
+    {{- end }}
+    </tbody>
+  </table>
+  {{- end -}}
+{{- end -}}
+{{- end }}
+</div>
