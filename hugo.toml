@@ -84,6 +84,12 @@ summaryLength = 70
     minMatchCharLength = 1
     keys = ['title', 'permalink', 'summary', 'content']
 
+  # 검색엔진 소유권 확인 메타 태그.
+  # 테마가 <head>에 <meta name="google-site-verification"> 로 출력한다.
+  # 확인이 끝난 뒤에도 지우지 말 것 — 태그가 사라지면 소유권이 해제된다.
+  [params.analytics.google]
+    SiteVerificationTag = 'z-CavDyNO0VvHX8LlVpd7ovbWpniF_LuOrE83Isi2yk'
+
 # ----------------------------------------------------------------------
 # 상단 메뉴
 # ----------------------------------------------------------------------
